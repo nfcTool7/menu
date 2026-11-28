@@ -1,0 +1,30 @@
+{
+ "theme": "stomat",
+ "name": "Новое заведение",
+ "tagline": "Спасибо, что выбрали нас",
+ "logo": "",
+ "cover": "",
+ "gift": "",
+ "phone": "+79932530928",
+ "address": "",
+ "hours": "",
+ "menu": "",
+ "booking": "",
+ "tips": "",
+ "wifiName": "",
+ "wifiPass": "",
+ "site": "",
+ "links": {
+  "telegram": "",
+  "whatsapp": "",
+  "max": "",
+  "vk": "",
+  "instagram": "",
+  "ok": "",
+  "tiktok": "",
+  "like": ""
+ },
+ "yandex": "",
+ "gis": "",
+ "legal": ""
+}
