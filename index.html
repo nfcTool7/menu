@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ru" data-theme="forest">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Меню</title><link rel="stylesheet" href="menu.css"></head>
+<html lang="ru" data-theme="cafe">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Меню</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;700&family=Manrope:wght@600;700&family=Montserrat:wght@400;600;700&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@400;600;700&display=swap"><link rel="stylesheet" href="menu.css"></head>
 <body><div id="app"></div>
 <script src="menu.js"></script>
 <script>
@@ -13,7 +13,7 @@
     const r=await fetch("venues/"+v+".json",{cache:"no-cache"});
     if(!r.ok)throw 0;
     const C=await r.json();
-    document.documentElement.dataset.theme=THEMES.some(t=>t[0]===C.theme)?C.theme:"forest";
+    document.documentElement.dataset.theme=THEMES.some(t=>t[0]===C.theme)?C.theme:"cafe";
     document.title=C.name||"Меню";
     app.append(buildMenu(C));
   }catch(e){fail("Не удалось загрузить меню. Попробуйте ещё раз.")}
