@@ -1,6 +1,6 @@
-const SOC=[["telegram","Telegram","TG","#229ED9"],["whatsapp","WhatsApp","WA","#1FA855"],["max","Max","M","#7B5CFF"],["vk","ВКонтакте","VK","#0077FF"],["instagram","Instagram","IG","#D6275F"],["ok","Одноклассники","OK","#D9660A"],["tiktok","TikTok","TT","#111111"],["like","Лайк","L","#E0264C"]];
+const SOC=[["telegram","Telegram","TG","#229ED9"],["whatsapp","WhatsApp","WA","#1FA855"],["max","Max","M","#7B5CFF"],["vk","ВКонтакте","VK","#0077FF"],["instagram","Instagram","IG","#D6275F"],["youtube","YouTube","YT","#D12020"],["ok","Одноклассники","OK","#D9660A"],["tiktok","TikTok","TT","#111111"],["like","Лайк","L","#E0264C"]];
 const THEMES=[["cafe","Кофейня / пекарня"],["resto","Ресторан"],["stomat","Стоматология"],["beauty","Салон красоты"],["groom","Груминг"],["sto","СТО / автосервис"],["skupka","Скупка"],["soft","Софт / моды"],["cream","Светлый универсальный"],["forest","Изумруд"],["wine","Бордо"],["noir","Чёрный с жёлтым"]];
-const DEFAULT={theme:"cafe",name:"Новое заведение",tagline:"Спасибо, что выбрали нас",logo:"",cover:"",gift:"",phone:"",address:"",hours:"",menu:"",booking:"",tips:"",wifiName:"",wifiPass:"",site:"",links:{telegram:"",whatsapp:"",max:"",vk:"",instagram:"",ok:"",tiktok:"",like:""},yandex:"",gis:"",legal:""};
+const DEFAULT={theme:"cafe",name:"Новое заведение",tagline:"Спасибо, что выбрали нас",logo:"",cover:"",gift:"",phone:"",address:"",hours:"",menu:"",booking:"",tips:"",wifiName:"",wifiPass:"",site:"",links:{telegram:"",whatsapp:"",max:"",vk:"",instagram:"",youtube:"",ok:"",tiktok:"",like:""},yandex:"",gis:"",google:"",legal:""};
 const DAYS=["пн","вт","ср","чт","пт","сб","вс"],DAYFULL=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
 const $=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null&&x!==false));return e};
 const safe=u=>/^(https?:\/\/|tel:)\S+$/i.test((u||"").trim())?u.trim():"";
@@ -54,10 +54,11 @@ function buildRating(C){
   const btns=[1,2,3,4,5].map(n=>$("button",{class:"star",type:"button","aria-label":"Оценка "+n+" из 5",onclick:()=>pick(n)},"★"));
   function pick(n){
     btns.forEach((b,i)=>b.classList.toggle("on",i<n));
-    const ys=safe(C.yandex),gs=safe(C.gis),items=[$("p",{},n>=4?"Спасибо! Нам очень приятно.":"Спасибо за оценку! Расскажите, как нам стать лучше.")];
-    if(ys||gs)items.push($("p",{},"Оставьте отзыв там, где вам удобнее:"));
+    const ys=safe(C.yandex),gs=safe(C.gis),go=safe(C.google),items=[$("p",{},n>=4?"Спасибо! Нам очень приятно.":"Спасибо за оценку! Расскажите, как нам стать лучше.")];
+    if(ys||gs||go)items.push($("p",{},"Оставьте отзыв там, где вам удобнее:"));
     if(ys)items.push(link(ys,"Яндекс Карты",ch()));
     if(gs)items.push(link(gs,"2ГИС",ch()));
+    if(go)items.push(link(go,"Google",ch()));
     after.replaceChildren(...items);
   }
   return $("section",{class:"card rate"},$("h2",{},"Оцените визит"),$("p",{},"Нажмите на звезду — это займёт секунду"),$("div",{class:"stars",role:"group","aria-label":"Оценка"},...btns),after);
