@@ -1,0 +1,32 @@
+{
+ "theme": "soft",
+ "name": "Новое заведение",
+ "tagline": "Спасибо, что выбрали нас",
+ "logo": "П",
+ "cover": "",
+ "gift": "",
+ "phone": "+7 (985) 805-58-31",
+ "address": "Москва, Рязанский проспект, 99А, 109542",
+ "hours": "7:30-21:00",
+ "menu": "",
+ "booking": "",
+ "tips": "",
+ "wifiName": "",
+ "wifiPass": "",
+ "site": "",
+ "links": {
+  "telegram": "",
+  "whatsapp": "",
+  "max": "",
+  "vk": "",
+  "instagram": "",
+  "youtube": "",
+  "ok": "",
+  "tiktok": "",
+  "like": ""
+ },
+ "yandex": "https://yandex.ru/maps/org/peremena/162932858451?si=bf5xfg3ey1cumezq8ukwwqkcr8",
+ "gis": "",
+ "google": "",
+ "legal": ""
+}
